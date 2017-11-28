@@ -1,0 +1,1 @@
+XIPCInvoker扩展系列接口
