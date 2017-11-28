@@ -8,7 +8,7 @@ IPCInvoker是一个Android跨进程通信组件，能让Android开发者简单�
 * [IPCInvoker同步与异步跨进程调用](https://github.com/AlbieLiang/IPCInvoker/wiki/IPCInvoker%E5%90%8C%E6%AD%A5%E4%B8%8E%E5%BC%82%E6%AD%A5%E8%B7%A8%E8%BF%9B%E7%A8%8B%E8%B0%83%E7%94%A8)
 * [跨进程事件IPCDispatcher与IPCObservable](https://github.com/AlbieLiang/IPCInvoker/wiki/%E8%B7%A8%E8%BF%9B%E7%A8%8B%E4%BA%8B%E4%BB%B6IPCDispatcher%E4%B8%8EIPCObservable)
 * [IPCInvokeClient的使用](https://github.com/AlbieLiang/IPCInvoker/wiki/IPCInvokeClient%E7%9A%84%E4%BD%BF%E7%94%A8)
-* [XIPCDispatcher与XIPCObserver](https://github.com/AlbieLiang/IPCInvoker/wiki/XIPCInvoker%E6%89%A9%E5%B1%95%E7%B3%BB%E5%88%97%E6%8E%A5%E5%8F%A3)
+* [XIPCInvoker扩展系列接口](https://github.com/AlbieLiang/IPCInvoker/wiki/XIPCInvoker%E6%89%A9%E5%B1%95%E7%B3%BB%E5%88%97%E6%8E%A5%E5%8F%A3)
 
 ## 常规问题
 
