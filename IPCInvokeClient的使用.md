@@ -3,34 +3,34 @@ IPCInvokeClient其内部是对IPCInvoker进行了一定的封装，针对指定�
 
 ## IPCInvokeClient的相关接口
 
-```
+```java
 @AnyThread
 public <T extends IPCAsyncInvokeTask> boolean invokeAsync(Bundle data, @NonNull Class<T> taskClass, IPCInvokeCallback callback)
 ```
 
-```
+```java
 @AnyThread
 public <T extends IPCRemoteAsyncInvoke<InputType, ResultType>, InputType extends Parcelable, ResultType extends Parcelable>
             boolean invokeAsync(InputType data, @NonNull Class<T> taskClass, IPCRemoteInvokeCallback<ResultType> callback)
 ```
 
-```
+```java
 @WorkerThread
 public <T extends IPCSyncInvokeTask> Bundle invokeSync(Bundle data, @NonNull Class<T> taskClass)
 ```
 
-```
+```java
 @WorkerThread
 public <T extends IPCRemoteSyncInvoke<InputType, ResultType>, InputType extends Parcelable, ResultType extends Parcelable>
             ResultType invokeSync(InputType data, @NonNull Class<T> taskClass)
 ```
 
-```
+```java
 @AnyThread
 public boolean registerIPCObserver(String event, @NonNull IPCObserver observer)
 ```
 
-```
+```java
 @AnyThread
 public boolean unregisterIPCObserver(String event, @NonNull IPCObserver observer)
 ```
@@ -38,7 +38,7 @@ public boolean unregisterIPCObserver(String event, @NonNull IPCObserver observer
 ## IPCInvokeClient使用示例
 
 #### 创建IPCInvokeClient
-```
+```java
 IPCInvokeClient client = new IPCInvokeClient("cc.suitalk.ipcinvoker.sample:push");
 
 ```

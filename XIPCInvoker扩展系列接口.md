@@ -5,14 +5,14 @@ XIPCInvoker是IPCInvoker的一个扩展实现，主要对IPCInvoker对跨进程�
 ### XIPCInvoker调用接口
 
 #### 异步调用接口
-```
+```java
 @AnyThread
 public static <T extends IPCRemoteAsyncInvoke<InputType, ResultType>, InputType, ResultType>
             void invokeAsync(String process, InputType data, @NonNull Class<T> taskClass, IPCRemoteInvokeCallback<ResultType> callback)
 ```
 
 #### 同步调用接口
-```
+```java
 @WorkerThread
 public static <T extends IPCRemoteSyncInvoke<InputType, ResultType>, InputType, ResultType>
             ResultType invokeSync(String process, InputType data, @NonNull Class<T> taskClass)
@@ -28,7 +28,7 @@ public static <T extends IPCRemoteSyncInvoke<InputType, ResultType>, InputType, 
 
 #### 自定义数据结构TestType
 
-```
+```java
 public class TestType {
 
     public String key;
@@ -39,7 +39,7 @@ public class TestType {
 
 #### 实现BaseTypeTransfer接口
 
-```
+```java
 public class TestTypeTransfer implements BaseTypeTransfer {
     @Override
     public boolean canTransfer(Object o) {
@@ -65,7 +65,7 @@ public class TestTypeTransfer implements BaseTypeTransfer {
 
 #### 初始化时将TestTypeTransfer添加到ObjectTypeTransfer中
 
-```
+```java
 public class IPCInvokerApplication extends Application {
 
     private static final String TAG = "IPCInvokerSample.IPCInvokerApplication";
@@ -93,7 +93,7 @@ public class IPCInvokerApplication extends Application {
 
 #### 在XIPCInvoker中使用TestType
 
-```
+```java
 TestType data = new TestType();
 data.key = "wx-developer";
 data.value = "XIPCInvoker";

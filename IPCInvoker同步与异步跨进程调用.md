@@ -3,13 +3,13 @@
 
 #### 同步调用接口
 
-```
+```java
 @WorkerThread
 public static <T extends IPCSyncInvokeTask> Bundle invokeSync(@NonNull String process, Bundle data, @NonNull Class<T> taskClass)
 
 ```
 
-```
+```java
 @WorkerThread
 public static <T extends IPCRemoteSyncInvoke<InputType, ResultType>, InputType extends Parcelable, ResultType extends Parcelable>
             ResultType invokeSync(String process, InputType data, @NonNull Class<T> taskClass)
@@ -23,7 +23,7 @@ public static <T extends IPCAsyncInvokeTask> boolean invokeAsync(
 
 ```
 
-```
+```java
 @AnyThread
 public static <T extends IPCRemoteAsyncInvoke<InputType, ResultType>, InputType extends Parcelable, ResultType extends Parcelable>
             boolean invokeAsync(String process, InputType data, @NonNull Class<T> taskClass, IPCRemoteInvokeCallback<ResultType> callback)

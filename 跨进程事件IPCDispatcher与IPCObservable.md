@@ -1,6 +1,6 @@
 ## 实现跨进程事件Dispatcher
 
-```
+```java
 public class OnClickEventDispatcher extends IPCDispatcher {
 }
 ```
@@ -12,7 +12,7 @@ public class OnClickEventDispatcher extends IPCDispatcher {
 
 ### 注册 远端事件监听
 
-```
+```java
 final IPCObserver observer1 = new IPCObserver() {
     @Override
     public void onCallback(final Bundle data) {
@@ -27,7 +27,7 @@ observable.registerIPCObserver(observer1)
 ```
 ### 反注册 远端事件监听
 
-```
+```java
 // 反注册跨进程事件监听
 observable.unregisterIPCObserver(observer1)
 
@@ -36,7 +36,7 @@ observable.unregisterIPCObserver(observer1)
 ## 发布跨进程事件
 
 ### 发布Bundle事件
-```
+```java
 OnClickEventDispatcher dispatcher = new OnClickEventDispatcher();
 
 Bundle event = new Bundle();
@@ -51,7 +51,7 @@ dispatcher.dispatch(event);
 发布`自定义数据结构`的跨进程事件，该数据结构需要实现IPCData接口（如：IPCSampleData）
 
 #### 实现自定义跨进程事件
-```
+```java
 public class IPCSampleData implements Parcelable, IPCData {
 
     public String result;
@@ -101,7 +101,7 @@ public class IPCSampleData implements Parcelable, IPCData {
 
 #### 注册 远端事件监听
 
-```
+```java
 final IPCObserver observer1 = new IPCObserver() {
     @Override
     public void onCallback(final Bundle data) {
@@ -118,7 +118,7 @@ observable.registerIPCObserver(observer1)
 ```
 
 ### 发布IPCSampleData事件
-```
+```java
 OnClickEventDispatcher dispatcher = new OnClickEventDispatcher();
 
 IPCSampleData event = new IPCSampleData();
