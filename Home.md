@@ -12,7 +12,7 @@ IPCInvoker是一个Android跨进程通信组件，能让Android开发者简单�
 
 ## 扩展
 
-* [“无限制”的跨进程调用扩展](https://github.com/AlbieLiang/IPCInvoker/wiki/%E2%80%9C%E6%97%A0%E9%99%90%E5%88%B6%E2%80%9D%E7%9A%84%E8%B7%A8%E8%BF%9B%E7%A8%8B%E8%B0%83%E7%94%A8%E6%89%A9%E5%B1%95)
+* [不限入参的跨进程调用扩展](https://github.com/AlbieLiang/IPCInvoker/wiki/%E4%B8%8D%E9%99%90%E5%85%A5%E5%8F%82%E7%9A%84%E8%B7%A8%E8%BF%9B%E7%A8%8B%E8%B0%83%E7%94%A8%E6%89%A9%E5%B1%95)
 
 ## 常规问题
 
