@@ -12,8 +12,7 @@ dependencies {
 
 ## 在项目中使用
 
-### 为所需要支持IPCInvoker的进程创建一个Service
-
+### 定义远端进程Service
 
 这里以PushProcessIPCService为示例，代码如下：
 
@@ -53,9 +52,9 @@ public class PushProcessIPCService extends BaseIPCService {
 
 ```
 
-### 在项目的Application中setup IPCInvoker
+### 初始化IPCInvoker
 
-这里需要在你的项目所有需要支持跨进程调用的进程中调用`IPCInvoker.setup(Application, IPCInvokerInitDelegate)`方法，并在传入的IPCInvokerInitDelegate接口实现中将该进程需要支持访问的其它进程相应的Service的class添加到IPCInvoker当中，示例如下：
+这里需要在你的项目所有需要支持跨进程调用的进程中调用`IPCInvoker.setup(Application, IPCInvokerInitDelegate)`方法，并在传入的IPCInvokerInitDelegate接口实现中，将该进程需要支持访问的远端进程相应的Service的class添加到IPCInvoker当中，示例如下：
 
 ```java
 

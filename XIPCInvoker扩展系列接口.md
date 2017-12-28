@@ -20,7 +20,7 @@ public static <T extends IPCRemoteSyncInvoke<InputType, ResultType>, InputType, 
 
 上述两个接口和IPCInvoker中的 同步/异步 调用接口不同的地方在于`InputType`和`ResultType`不在限定是Parcelable，可以是任意数据类型。
 
-当然需要支持Parcelable之外的数据类型，需要提供该数据类型的`BaseTypeTransfer`实现类，并在IPCInvoker初始化时将其添加到IPCInvoker的ObjectTypeTransfer中。
+当然需要支持Parcelable之外的数据类型，需要提供该数据类型的`BaseTypeTransfer`实现类，并在IPCInvoker初始化时将其添加ObjectTypeTransfer中。
 
 ### 支持自定义跨进程数据类型
 
@@ -104,5 +104,5 @@ Log.i(TAG, "result : %s", result.value);
 
 ### 跨进程事件XIPCDispatcher与XIPCObserver
 
-XIPCDispatcher与XIPCObserver是IPCDispatcher与IPCObserver的扩展，与XIPCInvoker对IPCInvoker相同，XIPCDispatcher与XIPCObserver同样是为了支持自定数据类型而出现。
+XIPCDispatcher与XIPCObserver是IPCDispatcher与IPCObserver的扩展，与XIPCInvoker对IPCInvoker相同，XIPCDispatcher与XIPCObserver同样是为了支持自定数据类型而设计的.
 
