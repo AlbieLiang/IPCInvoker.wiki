@@ -11,3 +11,8 @@
 ### 扩展
 
 * [不限入参的跨进程调用扩展](https://github.com/AlbieLiang/IPCInvoker/wiki/%E4%B8%8D%E9%99%90%E5%85%A5%E5%8F%82%E7%9A%84%E8%B7%A8%E8%BF%9B%E7%A8%8B%E8%B0%83%E7%94%A8%E6%89%A9%E5%B1%95)
+
+### 常规问题
+
+* [Task不能是匿名内部类或非静态内部类？](https://github.com/AlbieLiang/IPCInvoker/wiki/Task%E4%B8%8D%E8%83%BD%E6%98%AF%E5%8C%BF%E5%90%8D%E5%86%85%E9%83%A8%E7%B1%BB%E6%88%96%E9%9D%9E%E9%9D%99%E6%80%81%E5%86%85%E9%83%A8%E7%B1%BB%EF%BC%9F)
+
