@@ -16,7 +16,7 @@ IPCInvoker是一个Android跨进程通信组件，能让Android开发者简单�
 
 ## 常规问题
 
-* ...
+* [Task不能是匿名内部类或非静态内部类？](https://github.com/AlbieLiang/IPCInvoker/wiki/Task%E4%B8%8D%E8%83%BD%E6%98%AF%E5%8C%BF%E5%90%8D%E5%86%85%E9%83%A8%E7%B1%BB%E6%88%96%E9%9D%9E%E9%9D%99%E6%80%81%E5%86%85%E9%83%A8%E7%B1%BB%EF%BC%9F)
 
 ## 联系
 
