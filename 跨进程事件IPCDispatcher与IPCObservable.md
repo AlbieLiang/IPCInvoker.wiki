@@ -24,7 +24,7 @@ final IPCObserver observer1 = new IPCObserver() {
 };
 IPCObservable observable = new IPCObservable("cc.suitalk.ipcinvoker.sample:push", OnClickEventDispatcher.class);
 // 注册跨进程事件监听
-observable.registerIPCObserver(observer1)
+observable.registerIPCObserver(observer1);
 ```
 
 ### 反注册跨进程事件监听
