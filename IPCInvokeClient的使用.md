@@ -5,23 +5,13 @@ IPCInvokeClient其内部是对IPCInvoker进行了一定的封装，针对指定�
 
 ```java
 @AnyThread
-public <T extends IPCAsyncInvokeTask> boolean invokeAsync(Bundle data, @NonNull Class<T> taskClass, IPCInvokeCallback callback)
-```
-
-```java
-@AnyThread
-public <T extends IPCRemoteAsyncInvoke<InputType, ResultType>, InputType extends Parcelable, ResultType extends Parcelable>
-            boolean invokeAsync(InputType data, @NonNull Class<T> taskClass, IPCRemoteInvokeCallback<ResultType> callback)
+public <T extends IPCAsyncInvokeTask<InputType, ResultType>, InputType extends Parcelable, ResultType extends Parcelable>
+            boolean invokeAsync(InputType data, @NonNull Class<T> taskClass, IPCInvokeCallback<ResultType> callback)
 ```
 
 ```java
 @WorkerThread
-public <T extends IPCSyncInvokeTask> Bundle invokeSync(Bundle data, @NonNull Class<T> taskClass)
-```
-
-```java
-@WorkerThread
-public <T extends IPCRemoteSyncInvoke<InputType, ResultType>, InputType extends Parcelable, ResultType extends Parcelable>
+public <T extends IPCSyncInvokeTask<InputType, ResultType>, InputType extends Parcelable, ResultType extends Parcelable>
             ResultType invokeSync(InputType data, @NonNull Class<T> taskClass)
 ```
 

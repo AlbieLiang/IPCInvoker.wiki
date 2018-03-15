@@ -7,14 +7,14 @@ XIPCInvoker是IPCInvoker的一个扩展实现，主要对IPCInvoker对跨进程�
 #### 异步调用接口
 ```java
 @AnyThread
-public static <T extends IPCRemoteAsyncInvoke<InputType, ResultType>, InputType, ResultType>
-            void invokeAsync(String process, InputType data, @NonNull Class<T> taskClass, IPCRemoteInvokeCallback<ResultType> callback)
+public static <T extends IPCRAsyncInvokeTask<InputType, ResultType>, InputType, ResultType>
+            void invokeAsync(String process, InputType data, @NonNull Class<T> taskClass, IPCInvokeCallback<ResultType> callback)
 ```
 
 #### 同步调用接口
 ```java
 @WorkerThread
-public static <T extends IPCRemoteSyncInvoke<InputType, ResultType>, InputType, ResultType>
+public static <T extends IPCSyncInvokeTask<InputType, ResultType>, InputType, ResultType>
             ResultType invokeSync(String process, InputType data, @NonNull Class<T> taskClass)
 ```
 

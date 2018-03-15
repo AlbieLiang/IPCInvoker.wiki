@@ -3,30 +3,19 @@
 
 #### 同步调用接口
 
-```java
-@WorkerThread
-public static <T extends IPCSyncInvokeTask> Bundle invokeSync(@NonNull String process, Bundle data, @NonNull Class<T> taskClass)
-
-```
 
 ```java
 @WorkerThread
-public static <T extends IPCRemoteSyncInvoke<InputType, ResultType>, InputType extends Parcelable, ResultType extends Parcelable>
+public static <T extends IPCSyncInvokeTask<InputType, ResultType>, InputType extends Parcelable, ResultType extends Parcelable>
             ResultType invokeSync(String process, InputType data, @NonNull Class<T> taskClass)
 ```
 
 #### 异步调用接口
-```
-@AnyThread
-public static <T extends IPCAsyncInvokeTask> boolean invokeAsync(
-            @NonNull String process, Bundle data, @NonNull Class<T> taskClass, IPCInvokeCallback callback)
-
-```
 
 ```java
 @AnyThread
-public static <T extends IPCRemoteAsyncInvoke<InputType, ResultType>, InputType extends Parcelable, ResultType extends Parcelable>
-            boolean invokeAsync(String process, InputType data, @NonNull Class<T> taskClass, IPCRemoteInvokeCallback<ResultType> callback)
+public static <T extends IPCAsyncInvokeTask<InputType, ResultType>, InputType extends Parcelable, ResultType extends Parcelable>
+            boolean invokeAsync(String process, InputType data, @NonNull Class<T> taskClass, IPCInvokeCallback<ResultType> callback)
 ```
 
 
@@ -44,11 +33,11 @@ public class IPCInvokeSample_InvokeByType {
         Bundle bundle = new Bundle();
         bundle.putString("name", "AlbieLiang");
         bundle.putInt("pid", android.os.Process.myPid());
-        IPCString result = IPCInvoker.invokeSync(PushProcessIPCService.PROCESS_NAME, bundle, IPCRemoteInvoke_BuildString.class);
+        IPCString result = IPCInvoker.invokeSync(PushProcessIPCService.PROCESS_NAME, bundle, IPCInvokeTask_BuildString.class);
         Log.i(TAG, "invoke result : %s", result);
     }
 
-    private static class IPCRemoteInvoke_BuildString implements IPCRemoteSyncInvoke<Bundle, IPCString> {
+    private static class IPCInvokeTask_BuildString implements IPCSyncInvokeTask<Bundle, IPCString> {
 
         @Override
         public IPCString invoke(Bundle data) {
@@ -73,7 +62,7 @@ public class IPCInvokeSample_InvokeByType {
         Bundle bundle = new Bundle();
         bundle.putString("name", "AlbieLiang");
         bundle.putInt("pid", android.os.Process.myPid());
-        IPCInvoker.invokeAsync(PushProcessIPCService.PROCESS_NAME, bundle, IPCRemoteInvoke_PrintSomething.class, new IPCRemoteInvokeCallback<IPCString>() {
+        IPCInvoker.invokeAsync(PushProcessIPCService.PROCESS_NAME, bundle, IPCInvokeTask_PrintSomething.class, new IPCInvokeCallback<IPCString>() {
             @Override
             public void onCallback(IPCString data) {
                 Log.i(TAG, "onCallback : %s", data.value);
@@ -81,10 +70,10 @@ public class IPCInvokeSample_InvokeByType {
         });
     }
 
-    private static class IPCRemoteInvoke_PrintSomething implements IPCRemoteAsyncInvoke<Bundle, IPCString> {
+    private static class IPCInvokeTask_PrintSomething implements IPCAsyncInvokeTask<Bundle, IPCString> {
 
         @Override
-        public void invoke(Bundle data, IPCRemoteInvokeCallback<IPCString> callback) {
+        public void invoke(Bundle data, IPCInvokeCallback<IPCString> callback) {
             String result = String.format("name:%s|fromPid:%s|curPid:%s", data.getString("name"), data.getInt("pid"), android.os.Process.myPid());
             callback.onCallback(new IPCString(result));
         }

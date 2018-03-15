@@ -3,10 +3,10 @@ IPCInvoker中的Task是支持单例模式的，也就是给Task class加一个`@
 如：
 ```
 @Singleton
-public class IPCInvokeTask_PublishEvent implements IPCRemoteAsyncInvoke<Bundle, Bundle> {
+public class IPCInvokeTask_PublishEvent implements IPCAsyncInvoke<Bundle, Bundle> {
     private int count;
     @Override
-    public void invoke(Bundle data, IPCRemoteInvokeCallback<Bundle> callback) {
+    public void invoke(Bundle data, IPCInvokeCallback<Bundle> callback) {
         count++;
         // do something
     }
