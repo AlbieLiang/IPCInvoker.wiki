@@ -5,7 +5,7 @@ IPCInvoker组件库已经提交到jcenter上了，可以直接dependencies中配
 
 ```gradle
 dependencies {
-    compile 'cc.suitalk.android:ipc-invoker:1.1.7'
+    compile 'cc.suitalk.android:ipc-invoker:1.1.8'
 }
 ```
 
@@ -57,14 +57,27 @@ public class PushProcessIPCService extends BaseIPCService {
 这里需要在你的项目所有需要支持跨进程调用的进程中调用`IPCInvoker.setup(Application, IPCInvokerInitDelegate)`方法，并在传入的IPCInvokerInitDelegate接口实现中，将该进程需要支持访问的远端进程相应的Service的class添加到IPCInvoker当中，示例如下：
 
 ```java
-
 public class IPCInvokerApplication extends Application {
 
+    private static final ILogPrinter sLogPrinter = new DefaultLogPrinter();
+    
     @Override
     public void onCreate() {
         super.onCreate();
         // Initialize IPCInvoker
         IPCInvokerBoot.setup(this, new DefaultInitDelegate() {
+            
+            @Override
+            public void onInitialize(IPCInvokerInitializer initializer) {
+                initializer.setLogPrinter(sLogPrinter);
+                initializer.setExecutorServiceCreator(new ExecutorServiceCreator() {
+                    @Override
+                    public ExecutorService create() {
+                        return new ScheduledThreadPoolExecutor(5);
+                    }
+                });
+            }
+            
             @Override
             public void onAttachServiceInfo(IPCInvokerInitializer initializer) {
                 initializer.addIPCService(PushProcessIPCService.PROCESS_NAME, PushProcessIPCService.class);
@@ -79,5 +92,8 @@ public class IPCInvokerApplication extends Application {
     }
 }
 ```
+
+通过IPCInvokerInitializer可以自定义Log输出，IPCInvoker Task执行的线程池，还可以定制类型转换器TypeTransfer。
+
 
 到此为止IPCInvoker引入已经完成，可以直接在项目中使用IPCInvoker的跨进程调用接口了。
