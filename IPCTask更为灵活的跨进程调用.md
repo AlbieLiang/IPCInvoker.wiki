@@ -1,4 +1,4 @@
-IPCTask提供了相对IPCInvoker更为丰富的接口，支持设置连接超时，连接回调，异常回调和确实结果等。与此同时IPCTask支持基本数据类型，并提供了不同于IPCInvoker链式调用方式。
+IPCTask提供了相对IPCInvoker更为丰富的接口，支持设置连接超时，连接回调，异常回调和缺省结果等。与此同时IPCTask支持基本数据类型，并提供了不同于IPCInvoker链式调用方式。
 
 ### 异步调用
 ```java
