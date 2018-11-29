@@ -5,7 +5,7 @@ IPCInvoker组件库已经提交到jcenter上了，可以直接dependencies中配
 
 ```gradle
 dependencies {
-    compile 'cc.suitalk.android:ipc-invoker:1.1.8'
+    compile 'cc.suitalk.android:ipc-invoker:<last-version>'
 }
 ```
 
@@ -65,7 +65,7 @@ public class IPCInvokerApplication extends Application {
     public void onCreate() {
         super.onCreate();
         // Initialize IPCInvoker
-        IPCInvokerBoot.setup(this, new DefaultInitDelegate() {
+        IPCInvoker.setup(this, new DefaultInitDelegate() {
             
             @Override
             public void onInitialize(IPCInvokerInitializer initializer) {
