@@ -1,26 +1,6 @@
-## XIPCInvoker与IPCInvoker的差异
+## 自定义数据类型转换器TypeTransfer实现
 
-XIPCInvoker是IPCInvoker的一个扩展实现，主要对IPCInvoker对跨进程调用的数据类型进行了扩展，可以支持Parcelable以外的数据类型。
-
-### XIPCInvoker调用接口
-
-#### 异步调用接口
-```java
-@AnyThread
-public static <T extends IPCRAsyncInvokeTask<InputType, ResultType>, InputType, ResultType>
-            void invokeAsync(String process, InputType data, @NonNull Class<T> taskClass, IPCInvokeCallback<ResultType> callback)
-```
-
-#### 同步调用接口
-```java
-@WorkerThread
-public static <T extends IPCSyncInvokeTask<InputType, ResultType>, InputType, ResultType>
-            ResultType invokeSync(String process, InputType data, @NonNull Class<T> taskClass)
-```
-
-上述两个接口和IPCInvoker中的 同步/异步 调用接口不同的地方在于`InputType`和`ResultType`不在限定是Parcelable，可以是任意数据类型。
-
-当然需要支持Parcelable之外的数据类型，需要提供该数据类型的`BaseTypeTransfer`实现类，并在IPCInvoker初始化时将其添加ObjectTypeTransfer中。
+IPCInvoker目前默认支持了基础数据类型、List、Map和实现了Parcelable接口的数据类型，如果需要支持其它数据类型，需要提供该数据类型的`BaseTypeTransfer`实现类，并在IPCInvoker初始化时将其添加ObjectTypeTransfer中。
 
 ### 支持自定义跨进程数据类型
 
@@ -91,18 +71,14 @@ public class IPCInvokerApplication extends Application {
 }
 ```
 
-#### 在XIPCInvoker中使用TestType
+#### 在IPCInvoker中使用TestType
 
 ```java
 TestType data = new TestType();
 data.key = "wx-developer";
-data.value = "XIPCInvoker";
-final IPCInteger result = XIPCInvoker.invokeSync("cc.suitalk.ipcinvoker.sample:push", data, IPCInvokeTask_getInt.class);
+data.value = "IPCInvoker";
+final Integer result = IPCInvoker.invokeSync("cc.suitalk.ipcinvoker.sample:push", data, IPCInvokeTask_getInt.class);
 
 Log.i(TAG, "result : %s", result.value);
 ```
-
-### 跨进程事件XIPCDispatcher与XIPCObserver
-
-XIPCDispatcher与XIPCObserver是IPCDispatcher与IPCObserver的扩展，与XIPCInvoker对IPCInvoker相同，XIPCDispatcher与XIPCObserver同样是为了支持自定数据类型而设计的，接口使用与原接口一致，这里就不再冗述了.
 
