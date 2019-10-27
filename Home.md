@@ -8,7 +8,7 @@ IPCInvoker是一个Android跨进程通信组件，能让Android开发者简单�
 * [IPCInvoker同步与异步跨进程调用](https://github.com/AlbieLiang/IPCInvoker/wiki/IPCInvoker%E5%90%8C%E6%AD%A5%E4%B8%8E%E5%BC%82%E6%AD%A5%E8%B7%A8%E8%BF%9B%E7%A8%8B%E8%B0%83%E7%94%A8)
 * [跨进程事件IPCDispatcher与IPCObservable](https://github.com/AlbieLiang/IPCInvoker/wiki/%E8%B7%A8%E8%BF%9B%E7%A8%8B%E4%BA%8B%E4%BB%B6IPCDispatcher%E4%B8%8EIPCObservable)
 * [IPCInvokeClient的使用](https://github.com/AlbieLiang/IPCInvoker/wiki/IPCInvokeClient%E7%9A%84%E4%BD%BF%E7%94%A8)
-* [XIPCInvoker扩展系列接口](https://github.com/AlbieLiang/IPCInvoker/wiki/XIPCInvoker%E6%89%A9%E5%B1%95%E7%B3%BB%E5%88%97%E6%8E%A5%E5%8F%A3)
+* [自定义数据类型转换器TypeTransfer实现](https://github.com/AlbieLiang/IPCInvoker/wiki/%E8%87%AA%E5%AE%9A%E4%B9%89%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%E8%BD%AC%E6%8D%A2%E5%99%A8TypeTransfer%E5%AE%9E%E7%8E%B0)
 * [IPCTask更为灵活的跨进程调用](https://github.com/AlbieLiang/IPCInvoker/wiki/IPCTask%E6%9B%B4%E4%B8%BA%E7%81%B5%E6%B4%BB%E7%9A%84%E8%B7%A8%E8%BF%9B%E7%A8%8B%E8%B0%83%E7%94%A8)
 ## 扩展
 
