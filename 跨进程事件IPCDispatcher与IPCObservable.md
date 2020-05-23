@@ -1,7 +1,7 @@
 ## 实现跨进程事件Dispatcher
 
 ```java
-public class OnClickEventDispatcher extends IPCDispatcher {
+public class OnClickEventDispatcher extends IPCDispatcher<Bundle> {
 }
 ```
 
@@ -13,7 +13,7 @@ public class OnClickEventDispatcher extends IPCDispatcher {
 ### 注册跨进程事件监听
 
 ```java
-final IPCObserver observer1 = new IPCObserver() {
+final IPCObserver<Bundle> observer1 = new IPCObserver<>() {
     @Override
     public void onCallback(final Bundle data) {
         String log = String.format("register observer by Observable, onCallback(%s),
@@ -22,7 +22,7 @@ final IPCObserver observer1 = new IPCObserver() {
         Log.i(TAG, log);
     }
 };
-IPCObservable observable = new IPCObservable("cc.suitalk.ipcinvoker.sample:push", OnClickEventDispatcher.class);
+IPCObservable<Bundle> observable = new IPCObservable<>("cc.suitalk.ipcinvoker.sample:push", OnClickEventDispatcher.class);
 // 注册跨进程事件监听
 observable.registerIPCObserver(observer1);
 ```
@@ -105,7 +105,7 @@ public class IPCSampleData implements Parcelable, IPCData {
 #### 注册远端事件监听
 
 ```java
-final IPCObserver observer1 = new IPCObserver() {
+final IPCObserver<Bundle> observer1 = new IPCObserver<>() {
     @Override
     public void onCallback(final Bundle data) {
         IPCSampleData result = new IPCSampleData();
@@ -115,7 +115,7 @@ final IPCObserver observer1 = new IPCObserver() {
         Log.i(TAG, log);
     }
 };
-IPCObservable observable = new IPCObservable("cc.suitalk.ipcinvoker.sample:push", OnClickEventDispatcher.class);
+IPCObservable<Bundle> observable = new IPCObservable<>("cc.suitalk.ipcinvoker.sample:push", OnClickEventDispatcher.class);
 // 注册跨进程事件监听
 observable.registerIPCObserver(observer1)
 ```
