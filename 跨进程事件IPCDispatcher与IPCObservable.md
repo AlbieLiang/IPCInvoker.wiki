@@ -55,36 +55,10 @@ dispatcher.dispatch(event);
 
 #### 实现自定义跨进程事件
 ```java
-public class IPCSampleData implements Parcelable, IPCData {
+public class IPCSampleData implements IPCData {
 
     public String result;
     public long timestamp;
-
-    @Override
-    public void writeToParcel(Parcel dest, int flags) {
-        dest.writeString(result);
-        dest.writeLong(timestamp);
-    }
-
-    @Override
-    public int describeContents() {
-        return 0;
-    }
-
-    public static final Creator<IPCSampleData> CREATOR = new Creator<IPCSampleData>() {
-        @Override
-        public IPCSampleData createFromParcel(Parcel in) {
-            IPCSampleData o = new IPCSampleData();
-            o.result = in.readString();
-            o.timestamp = in.readLong();
-            return o;
-        }
-
-        @Override
-        public IPCSampleData[] newArray(int size) {
-            return new IPCSampleData[size];
-        }
-    };
 
     @Override
     public Bundle toBundle() {
